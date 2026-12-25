@@ -55,7 +55,7 @@ What is the largest species of shark? | The whale shark
 Which bird can fly backward and hover? | The hummingbird
 What do giant pandas mainly eat? | Bamboo
 What do koalas mainly eat? | Eucalyptus leaves
-Which two living mammals lay eggs? | The platypus and the echidna
+Which two kinds of living mammals lay eggs? | The platypus and the echidna
 What is the slowest-moving mammal, known for hanging in trees? | The sloth
 What insect transmits malaria? | The mosquito
 What is a fear of spiders called? | Arachnophobia
