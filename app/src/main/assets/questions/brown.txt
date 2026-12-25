@@ -1,0 +1,139 @@
+[brown]
+What is the chemical symbol for gold? | Au
+Which planet is closest to the Sun? | Mercury
+What gas do plants take in for photosynthesis? | Carbon dioxide
+How many bones are in the adult human body? | 206
+What is the hardest natural substance? | Diamond
+What is the largest planet in the solar system? | Jupiter
+What is the most abundant gas in Earth's atmosphere? | Nitrogen
+What is the largest organ of the human body? | The skin
+Which scientist developed the theory of general relativity? | Albert Einstein
+What is the powerhouse of the cell? | The mitochondrion
+What is the fastest land animal? | The cheetah
+What is the largest animal ever known to have lived? | The blue whale
+What is the chemical formula for table salt? | NaCl
+What metal is liquid at room temperature? | Mercury
+How many chambers does the human heart have? | Four
+What type of animal is a Komodo dragon? | A lizard
+What force keeps the planets in orbit around the Sun? | Gravity
+What is the center of an atom called? | The nucleus
+Which particle has a negative electric charge? | The electron
+Who proposed evolution by natural selection in "On the Origin of Species"? | Charles Darwin
+What is the boiling point of water at sea level in Fahrenheit? | 212 degrees
+What is the only mammal capable of true flight? | The bat
+What is the study of earthquakes called? | Seismology
+What scale of wind speed is used to rate hurricanes from 1 to 5? | The Saffir-Simpson scale
+What element does the symbol Fe stand for? | Iron
+What element does the symbol K stand for? | Potassium
+What element does the symbol Pb stand for? | Lead
+What is the lightest element? | Hydrogen
+What element has the atomic number 6? | Carbon
+Which two elements make up water? | Hydrogen and oxygen
+What is the pH of pure water at room temperature? | 7
+What planet is famous for its Great Red Spot? | Jupiter
+Which planet rotates on its side? | Uranus
+Which is the hottest planet in the solar system? | Venus
+What is Saturn's largest moon? | Titan
+What are Mars's two moons called? | Phobos and Deimos
+What is the closest star to the Sun? | Proxima Centauri
+What galaxy do we live in? | The Milky Way
+What is the closest large galaxy to our own? | Andromeda
+About how many minutes does sunlight take to reach Earth? | About eight
+What is a baby kangaroo called? | A joey
+What is a group of lions called? | A pride
+What is a group of crows called? | A murder
+What is a female fox called? | A vixen
+What is a baby swan called? | A cygnet
+How many hearts does an octopus have? | Three
+How many legs does a spider have? | Eight
+What do caterpillars turn into inside a chrysalis? | Butterflies
+What is the tallest living animal? | The giraffe
+What is the largest living bird? | The ostrich
+What is the largest species of penguin? | The emperor penguin
+What is the largest living land animal? | The African elephant
+What is the largest species of shark? | The whale shark
+Which bird can fly backward and hover? | The hummingbird
+What do giant pandas mainly eat? | Bamboo
+What do koalas mainly eat? | Eucalyptus leaves
+Which two living mammals lay eggs? | The platypus and the echidna
+What is the slowest-moving mammal, known for hanging in trees? | The sloth
+What insect transmits malaria? | The mosquito
+What is a fear of spiders called? | Arachnophobia
+What is an animal that eats both plants and meat called? | An omnivore
+What pigment makes leaves green? | Chlorophyll
+What part of a flower produces pollen? | The stamen (or anther)
+What is the tallest species of tree? | The coast redwood
+From which tree do acorns come? | The oak
+What is the process by which a liquid becomes a gas? | Evaporation
+What do we call the change from solid straight to gas? | Sublimation
+What is frozen carbon dioxide commonly called? | Dry ice
+What is the longest bone in the human body? | The femur (thigh bone)
+Where in the body is the smallest bone? | The ear
+What is the common name for the patella? | The kneecap
+What is the common name for the clavicle? | The collarbone
+What is the common name for the trachea? | The windpipe
+Which organ produces insulin? | The pancreas
+Which organ filters waste from the blood to make urine? | The kidney
+What is the largest internal organ? | The liver
+Which blood cells carry oxygen? | Red blood cells
+What protein gives red blood cells their color? | Hemoglobin
+What blood type is known as the universal red-cell donor? | O negative
+How many pairs of chromosomes do humans normally have? | 23
+What does DNA stand for? | Deoxyribonucleic acid
+Which two scientists published the double-helix model of DNA in 1953? | Watson and Crick
+Whose X-ray images were key to discovering the shape of DNA? | Rosalind Franklin
+A lack of which vitamin causes scurvy? | Vitamin C
+Which vitamin does skin make in sunlight? | Vitamin D
+What colored part of the eye surrounds the pupil? | The iris
+Who discovered penicillin? | Alexander Fleming
+Who developed the first successful vaccine for smallpox? | Edward Jenner
+Who developed the first widely used polio vaccine? | Jonas Salk
+Who was the first person to win two Nobel Prizes? | Marie Curie
+Which element did Marie Curie name after her homeland? | Polonium
+Who formulated the three laws of motion? | Isaac Newton
+Who is credited with inventing the first practical telephone? | Alexander Graham Bell
+Which astronomer put the Sun, not Earth, at the center in 1543? | Nicolaus Copernicus
+Which astronomer discovered four large moons of Jupiter in 1610? | Galileo Galilei
+Who created the first widely recognized periodic table? | Dmitri Mendeleev
+Which monk's pea plants laid the foundation of genetics? | Gregor Mendel
+Which German physicist discovered X-rays? | Wilhelm Röntgen
+What unit measures electrical resistance? | The ohm
+What unit measures electric current? | The ampere
+What unit measures frequency? | The hertz
+What unit measures force in the metric system? | The newton
+What is the unit of power equal to one joule per second? | The watt
+At what single temperature do Celsius and Fahrenheit match? | Minus 40 degrees
+What is the coldest possible temperature called? | Absolute zero
+What instrument measures atmospheric pressure? | A barometer
+What instrument measures wind speed? | An anemometer
+What are the three main types of rock? | Igneous, sedimentary and metamorphic
+Limestone turns into what rock under heat and pressure? | Marble
+What is molten rock called once it reaches the surface? | Lava
+What was the name of the ancient supercontinent that broke apart? | Pangaea
+What layer of Earth lies between the crust and the core? | The mantle
+What are the icicle-like formations that hang from cave ceilings? | Stalactites
+During which period did Tyrannosaurus rex live? | The Cretaceous
+What dinosaur's name means "three-horned face"? | Triceratops
+What is a scientist who studies fossils called? | A paleontologist
+What is the science of classifying living things called? | Taxonomy
+What is the scientific name for modern humans? | Homo sapiens
+What layer of the atmosphere do we live in? | The troposphere
+What gas layer shields Earth from ultraviolet light? | The ozone layer
+What causes ocean tides, more than anything else? | The Moon's gravity
+What kind of eclipse happens when the Moon blocks the Sun? | A solar eclipse
+Which comet returns about every 76 years? | Halley's Comet
+What telescope was launched into orbit aboard shuttle Discovery in 1990? | The Hubble Space Telescope
+What is the boundary around a black hole called? | The event horizon
+What colors are mixed in light to make yellow on a screen? | Red and green
+What is the bending of light as it enters water called? | Refraction
+What is 3.14159 the start of? | Pi
+What is the longest side of a right triangle called? | The hypotenuse
+How many sides does a dodecagon have? | Twelve
+What is the only even prime number? | Two
+What number system uses only zeros and ones? | Binary
+What alloy is made of copper and tin? | Bronze
+What alloy is made of copper and zinc? | Brass
+What gas makes balloons float and voices squeaky? | Helium
+What is the main gas in the Sun? | Hydrogen
+What substance do bees collect to make honey? | Nectar
+What sleep-like state do bears enter for winter? | Hibernation

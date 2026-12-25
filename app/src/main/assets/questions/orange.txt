@@ -1,0 +1,140 @@
+[orange]
+How many players from one team are on a soccer field at the start of a match? | Eleven
+How many players from one team are on a basketball court? | Five
+How many players from one team are on the ice at full strength in hockey? | Six
+How many points is a touchdown worth in American football? | Six
+How many holes are played in a standard round of golf? | Eighteen
+What is one stroke under par on a hole called? | A birdie
+What is two strokes under par on a hole called? | An eagle
+What is one stroke over par on a hole called? | A bogey
+What is the score of zero called in tennis? | Love
+What is a tied score of 40-40 called in tennis? | Deuce
+Which Grand Slam tennis tournament is played on grass? | Wimbledon
+Which Grand Slam tennis tournament is played on clay? | The French Open (Roland Garros)
+How many rings are on the Olympic flag? | Five
+In which city were the first modern Olympic Games held in 1896? | Athens
+In which Greek site were the ancient Olympics held? | Olympia
+How long is a marathon in miles, to one decimal place? | 26.2
+Which boxer was born Cassius Clay? | Muhammad Ali
+Who did Muhammad Ali beat in the "Rumble in the Jungle"? | George Foreman
+Which boxer bit Evander Holyfield's ear? | Mike Tyson
+Who won eight gold medals in swimming at the 2008 Olympics? | Michael Phelps
+Which Jamaican sprinter set the 100-meter world record of 9.58 seconds? | Usain Bolt
+Who won four gold medals at the 1936 Berlin Olympics? | Jesse Owens
+Which gymnast scored the first perfect 10 at the Olympics, in 1976? | Nadia Comăneci
+With which team did Michael Jordan win six NBA titles? | The Chicago Bulls
+Which basketball player was nicknamed "Magic"? | Earvin Johnson
+Who invented basketball? | James Naismith
+Which player scored 100 points in a single NBA game? | Wilt Chamberlain
+Who broke baseball's color barrier in 1947? | Jackie Robinson
+What number did Jackie Robinson wear for the Dodgers? | 42
+Which baseball player was nicknamed the Sultan of Swat? | Babe Ruth
+Which team sold Babe Ruth to the New York Yankees? | The Boston Red Sox
+Who holds the record for the longest hitting streak in MLB, at 56 games? | Joe DiMaggio
+Which baseball ironman played 2,632 games in a row? | Cal Ripken Jr.
+What is the Boston Red Sox's home ballpark called? | Fenway Park
+What is the tall left-field wall at Fenway Park called? | The Green Monster
+What is the home ballpark of the Chicago Cubs? | Wrigley Field
+How many strikes make an out in baseball? | Three
+How many outs does each team get per inning in baseball? | Three
+How many innings are in a regulation MLB game? | Nine
+What do you call a game in which a pitcher allows no base runners? | A perfect game
+Which trophy goes to the Super Bowl winner? | The Vince Lombardi Trophy
+Which trophy goes to the NHL champion? | The Stanley Cup
+Which trophy goes to college football's most outstanding player? | The Heisman Trophy
+Which team won the first Super Bowl? | The Green Bay Packers
+Which NFL team finished the 1972 season undefeated? | The Miami Dolphins
+With which team did Tom Brady win his first six Super Bowls? | The New England Patriots
+Which hockey player is known as "the Great One"? | Wayne Gretzky
+What is scoring three goals in one game called? | A hat trick
+What is the rubber disc used in ice hockey called? | A puck
+Which country won the first soccer World Cup, in 1930? | Uruguay
+Which Brazilian soccer star won three World Cups? | Pelé
+Which Argentine scored the "Hand of God" goal? | Diego Maradona
+In which year did England's men win the World Cup? | 1966
+What nickname is given to New Zealand's national rugby team? | The All Blacks
+What is the war dance performed by New Zealand's rugby team? | The haka
+How many players are on a rugby union team? | Fifteen
+In which sport would you find a wicket and a bowler? | Cricket
+What is the cricket series between England and Australia called? | The Ashes
+Which golfer was nicknamed the Golden Bear? | Jack Nicklaus
+Which golf tournament awards a green jacket? | The Masters
+In which U.S. state is the Masters golf tournament played? | Georgia
+In which Scottish town is golf's famous Old Course? | St Andrews
+What color jersey does the Tour de France leader wear? | Yellow
+Which jersey marks the best climber in the Tour de France? | The polka-dot jersey
+What three races make up the U.S. Triple Crown of horse racing? | Kentucky Derby, Preakness and Belmont
+Which horse won the 1973 Triple Crown, taking the Belmont by 31 lengths? | Secretariat
+In which city is the Kentucky Derby run? | Louisville
+What is the traditional drink of the Kentucky Derby? | The mint julep
+Which U.S. city hosts a famous 500-mile car race each Memorial Day weekend? | Indianapolis
+What does the winner of the Indianapolis 500 traditionally drink? | Milk
+What color flag ends a car race? | Black and white checkered
+In which country did sumo wrestling originate? | Japan
+In which country did judo originate? | Japan
+In which country did taekwondo originate? | Korea
+What color belt usually marks an expert in karate? | Black
+What is a perfect score in ten-pin bowling? | 300
+What do you call knocking down all ten pins with the first ball? | A strike
+What do you call three strikes in a row in bowling? | A turkey
+What is the highest score with a single dart? | 60 (triple 20)
+How many points is the bullseye's center worth in darts? | 50
+In curling, what do players sweep in front of the stone? | The ice
+What three sports make up a triathlon, in order? | Swimming, cycling and running
+How many events are in a decathlon? | Ten
+What two sports make up the biathlon? | Cross-country skiing and rifle shooting
+What is the object hit over the net in badminton called? | A shuttlecock (or birdie)
+What are the three weapons used in fencing? | Foil, épée and sabre
+Which swimming stroke is usually the fastest? | Front crawl (freestyle)
+How many players from one team are on an indoor volleyball court? | Six
+What sport did Tony Hawk make famous? | Skateboarding
+What trick did Tony Hawk first land in competition in 1999? | The 900
+Which sisters dominated women's tennis in the early 2000s? | Venus and Serena Williams
+Who beat Bobby Riggs in tennis's "Battle of the Sexes"? | Billie Jean King
+What is the U.S. hockey win over the USSR at the 1980 Olympics known as? | The Miracle on Ice
+How many squares are on a chessboard? | 64
+Which chess piece can move only diagonally? | The bishop
+Which chess piece moves in an L shape? | The knight
+How many pawns does each player start with in chess? | Eight
+What is it called when a king is attacked and cannot escape? | Checkmate
+Who became the first American-born world chess champion, in 1972? | Bobby Fischer
+Which computer beat Garry Kasparov in a 1997 chess match? | Deep Blue
+How many cards are in a standard deck without jokers? | 52
+What is the highest hand in standard poker? | A royal flush
+What poker hand has three of a kind and a pair? | A full house
+What is the target number in blackjack? | 21
+How many numbered pockets, counting zero, are on a European roulette wheel? | 37
+What do opposite sides of a standard die add up to? | Seven
+What is rolling two ones with a pair of dice called? | Snake eyes
+What is the most expensive property on the U.S. Monopoly board? | Boardwalk
+How much do you collect for passing Go in classic Monopoly? | $200
+How many points is the letter Q worth in Scrabble? | Ten
+How many tiles does each Scrabble player hold? | Seven
+Who is the murder victim in the U.S. version of Clue? | Mr. Boddy
+What is the word game with a stick figure and a gallows called? | Hangman
+What toy cube puzzle was invented in Hungary in 1974? | Rubik's Cube
+What Danish toy company makes interlocking plastic bricks? | LEGO
+What do numismatists collect? | Coins
+What do philatelists collect? | Stamps
+What hobby uses a hook to loop yarn into fabric? | Crochet
+What is the main ingredient of guacamole? | Avocado
+What is the main ingredient of hummus? | Chickpeas
+What spirit is used in a mojito? | Rum
+What spirit is used in a margarita? | Tequila
+Which spirit is flavored mainly with juniper berries? | Gin
+Which nut is used to make marzipan? | Almond
+Which grain is used to make risotto? | Rice
+What Japanese dish pairs vinegared rice with raw fish? | Sushi
+What expensive spice comes from the crocus flower? | Saffron
+What Italian dessert layers coffee-soaked ladyfingers and mascarpone? | Tiramisu
+What pasta's name means "little worms"? | Vermicelli
+What cooking term describes pasta that is firm to the bite? | Al dente
+Which fruit is dried to make raisins? | Grapes
+Which fruit is dried to make prunes? | Plums
+What drink is made from fermented honey? | Mead
+What cocktail mixes vodka, tomato juice and spices? | A Bloody Mary
+What is the national sport of Canada in winter? | Ice hockey
+How long is an Olympic swimming pool in meters? | 50
+How high is a regulation basketball hoop, in feet? | Ten
+How many feet apart are the bases on an MLB field? | 90
+Which yoga pose forms an upside-down V with hands and feet on the floor? | Downward-facing dog
