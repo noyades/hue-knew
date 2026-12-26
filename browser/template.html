@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hue Knew</title>
+<style>
+:root{--bg:#f1f3f7;--fg:#14161c;--soft:#515868;--line:#747c8e;--card:#fff;--room:#d9dde6;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--fg:#f1f3f7;--soft:#b4bac8;--line:#7c8496;--card:#242833;--room:#050608}}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;place-items:center;background:var(--room);color:var(--fg);font:16px/1.4 Roboto,system-ui,sans-serif}
+#phone{width:100%;height:100dvh;background:var(--bg);overflow:hidden;position:relative}
+@media(min-width:600px){#phone{width:411px;height:min(891px,calc(100dvh - 32px));border-radius:36px;box-shadow:0 0 0 8px #14161c,0 0 0 9px #7c8496}}
+.page{height:100%;overflow:auto;padding:24px;display:flex;flex-direction:column}
+h1{font-size:36px;line-height:1.15;font-weight:900;margin:0}h2{font-size:22px;margin:24px 0 0}
+p{margin:4px 0 0}.soft{color:var(--soft)}.small{font-size:14px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,.wedge:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.top h1{font-size:28px}.q .top h1{font-size:22px;font-weight:700}
+.text{font-size:14px;font-weight:500;padding:10px 12px;white-space:nowrap}
+.pill{border-radius:99px;padding:10px 24px;font-size:14px;font-weight:500}.outline{border:1px solid var(--line);color:var(--soft)}.fill{background:var(--fg);color:var(--bg)}.fill:disabled{opacity:.4}
+.wheel{width:100%;max-width:387px;margin:auto;padding:8px 0;display:block;overflow:visible}
+.wedge{cursor:pointer;outline:none}.wedge .s{transition:transform .15s;transform:translate(calc(var(--x)*4px),calc(var(--y)*4px))}
+.wedge:active .s{transform:translate(calc(var(--x)*12px),calc(var(--y)*12px))}.wedge:focus-visible path{stroke:var(--fg);stroke-width:4}
+.wedge text{text-anchor:middle;pointer-events:none}.t{font-size:18px;font-weight:700}.n{font-size:12px}
+.dice{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 24px}.dice svg{display:block}.dice .pill{min-height:52px;font-size:16px;font-weight:700}
+.score{display:flex;justify-content:space-evenly;margin:0 0 24px;font-size:14px;font-weight:500;text-align:center}
+.dot{width:16px;height:16px;border-radius:50%;display:block;margin:0 auto 4px}.row .dot{margin:0}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0}.row span:nth-child(2){flex:1}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0;overflow-wrap:anywhere}
+.ask{font-size:28px;line-height:36px;font-weight:600;margin:0}.ans{font-size:36px;line-height:44px;font-weight:900;margin:28px 0 0;padding-top:24px;border-top:2px solid;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.big{display:flex;gap:12px}.big button{flex:1;min-height:60px;border-radius:99px;font-weight:700}
+input{width:100%;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:4px 0 12px}
+dialog{border:0;border-radius:28px;padding:24px;background:var(--card);color:var(--fg);width:min(320px,90vw)}dialog::backdrop{background:#0008}dialog h2{margin:0 0 12px}.acts{text-align:right;margin-top:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="phone"></main>
+<dialog id="dlg"><h2>Reset progress?</h2><p class="soft small">This clears your scores and marks every question as unseen.</p><div class="acts"><button class="text" data-a="cancel">Cancel</button><button class="text" data-a="reset">Reset progress</button></div></dialog>
+<script>
+const DATA=/*DATA*/;
+const W='#fff',I='#14161c';
+const CATS=[['blue','Geography','#1f66d1',W],['yellow','History','#ffd02e',I],['green','Science & Nature','#1e7f45',W],['pink','Entertainment','#f272ae',I],['purple','Arts & Literature','#6b3fa0',W],['orange','Sports & Leisure','#f58220',I]].map(([key,topic,color,ink])=>({key,topic,color,ink}));
+const $=document.getElementById('phone'),dlg=document.getElementById('dlg');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const idOf=t=>t.toLowerCase().replace(/[^\p{L}\p{Nd}]/gu,'');
+let save={seen:[],score:{},url:DATA.url,pack:DATA.updates};
+try{save={...save,...JSON.parse(localStorage.getItem('hueknew')||'{}')}}catch{}
+// A rebuilt page carries newer questions than an older saved download.
+if(save.base!==DATA.updates.length){save.base=DATA.updates.length;save.pack=DATA.updates}
+if(save.score.brown){save.score.green??=save.score.brown;delete save.score.brown}
+let seen=new Set(save.seen),bank,screen='wheel',q=null,shown=false,msg='',busy=false,roll=0,face=0,timer=0;
+const keep=()=>{save.seen=[...seen];try{localStorage.setItem('hueknew',JSON.stringify(save))}catch{}};
+function parse(text){const qs=[],gone=[];let cat=null;
+  for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){const l=raw.trim();
+    if(!l||l[0]==='#')continue;
+    if(l[0]==='['&&l.endsWith(']')){let k=l.slice(1,-1).trim().toLowerCase();if(k==='brown')k='green';cat=CATS.some(c=>c.key===k)?k:null}
+    else if(l.startsWith('- '))gone.push(idOf(l.slice(2)));
+    else{const p=l.split('|').map(s=>s.trim());if(cat&&p.length===2&&p[0]&&p[1])qs.push({id:idOf(p[0]),cat,text:p[0],answer:p[1]})}}
+  return{qs,gone}}
+function build(){bank=new Map();const u=parse(save.pack);for(const x of[...parse(DATA.builtIn).qs,...u.qs])bank.set(x.id,x);u.gone.forEach(i=>bank.delete(i))}
+const inCat=k=>[...bank.values()].filter(x=>x.cat===k),fresh=k=>inCat(k).filter(x=>!seen.has(x.id));
+const score=k=>save.score[k]||[0,0];
+function pick(k){let f=fresh(k);if(!f.length){inCat(k).forEach(x=>seen.delete(x.id));f=fresh(k);keep()}
+  if(!f.length)return;q=f[Math.floor(Math.random()*f.length)];shown=false;go('question')}
+function go(s){screen=s;if(s==='wheel')msg='';draw();$.querySelector('[data-focus]')?.focus({preventScroll:true})}
+const PIPS=[[],[4],[2,6],[2,4,6],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const die=()=>`<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><rect x="1" y="1" width="58" height="58" rx="14" fill="var(--card)" stroke="var(--fg)" stroke-width="2"/>${PIPS[face].map(i=>`<circle cx="${15*(1+i%3)}" cy="${15*(1+Math.floor(i/3))}" r="5" fill="var(--fg)"/>`).join('')}</svg>`;
+const hint=()=>timer?'Rolling…':roll?`You rolled a ${roll}. Now pick a color.`:'Roll, move, then pick a color.';
+const showDie=()=>{const d=document.getElementById('die');if(d){d.innerHTML=die();document.getElementById('hint').textContent=hint()}};
+function rollDie(){clearInterval(timer);roll=1+Math.floor(Math.random()*6);let n=0;
+  timer=setInterval(()=>{if(++n>7){clearInterval(timer);timer=0;face=roll}else{const o=[1,2,3,4,5,6].filter(x=>x!==face);face=o[Math.floor(Math.random()*5)]}showDie()},70);showDie()}
+function wheel(){const R=181.5,rad=d=>d*Math.PI/180;
+  const w=CATS.map((c,i)=>{const a=rad(-90+60*i),b=rad(-30+60*i),m=rad(-60+60*i),x=Math.cos(m),y=Math.sin(m),lx=x*R*.66,ly=y*R*.66;
+    const L=c.topic.includes(' & ')?c.topic.replace(' & ',' &|').split('|'):[c.topic],n=fresh(c.key).length,h=L.length*21+16,y0=ly-h/2+15;
+    return`<g class="wedge" role="button" tabindex="0" data-pick="${c.key}" aria-label="${c.key}, ${esc(c.topic)}, ${n} unseen questions" style="--x:${x};--y:${y}"><g class="s"><path fill="${c.color}" d="M0 0L${R*Math.cos(a)} ${R*Math.sin(a)}A${R} ${R} 0 0 1 ${R*Math.cos(b)} ${R*Math.sin(b)}Z"/></g>${L.map((t,j)=>`<text class="t" fill="${c.ink}" x="${lx}" y="${y0+j*21}"${t.length>12?' style="font-size:16px"':''}>${esc(t)}</text>`).join('')}<text class="n" fill="${c.ink}" x="${lx}" y="${y0+L.length*21-3}">${n} left</text></g>`}).join('');
+  return`<div class="page"><h1>Hue Knew</h1><p class="soft" role="status" id="hint">${hint()}</p><svg class="wheel" viewBox="-193.5 -193.5 387 387">${w}</svg><div class="dice"><span id="die">${die()}</span><button class="pill fill" data-a="roll" data-focus>Roll the die</button></div><div class="score">${CATS.map(c=>`<div aria-label="${c.key}: ${score(c.key)[0]} right out of ${score(c.key)[1]}"><span class="dot" style="background:${c.color}"></span>${score(c.key).join('/')}</div>`).join('')}</div><button class="pill outline" style="align-self:center" data-a="bank">Question bank</button></div>`}
+function question(){const c=CATS.find(c=>c.key===q.cat),b=`style="background:${c.ink};color:${c.color}"`;
+  return`<div class="page q" style="background:${c.color};color:${c.ink}"><div class="top"><h1>${esc(c.topic)}</h1><button class="text" data-a="home">Back to wheel</button></div><div class="mid" aria-live="polite"><p class="ask">${esc(q.text)}</p>${shown?`<p class="ans">${esc(q.answer)}</p>`:''}</div><div class="big">${shown?`<button ${b} data-a="miss">Missed it</button><button ${b} data-a="got" data-focus>Got it</button>`:`<button ${b} data-a="show" data-focus>Show answer</button>`}</div></div>`}
+function bankPage(){return`<div class="page"><div class="top"><h1>Question bank</h1><button class="text" data-a="home">Back to wheel</button></div><div style="margin-top:16px">${CATS.map(c=>`<div class="row"><span class="dot" style="background:${c.color}"></span><span>${esc(c.topic)}</span><span class="soft small">${fresh(c.key).length} of ${inCat(c.key).length} left</span></div>`).join('')}</div><h2>New questions</h2><p class="soft small">Paste a link to a question file. The Android app checks it about once a week; here, press the button.</p><label class="soft small" for="url" style="margin-top:12px">Link (https://)</label><input id="url" type="url" value="${esc(save.url)}"><div><button class="pill fill" data-a="update" ${busy?'disabled':''}>${busy?'Checking…':'Save and update now'}</button></div><p class="small" role="status" style="margin-top:12px">${esc(msg)}</p><div style="margin-top:20px"><button class="pill outline" data-a="ask">Reset progress</button></div></div>`}
+function draw(){$.innerHTML=screen==='wheel'?wheel():screen==='question'?question():bankPage()}
+async function update(){const url=document.getElementById('url').value.trim();
+  if(!/^https:\/\//i.test(url)){msg='The link must start with https://';return draw()}
+  save.url=url;busy=true;msg='';draw();
+  try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('the site answered '+r.status);const t=await r.text();
+    if(!parse(t).qs.length)throw Error('no questions found at that link');
+    const old=new Set(bank.keys());save.pack=t;build();const n=[...bank.keys()].filter(i=>!old.has(i)).length;
+    msg=n?`Added ${n} new question${n>1?'s':''}.`:'You already have the latest questions.'}
+  catch(e){msg='Update failed: '+(e instanceof TypeError?'check your connection':e.message)}
+  busy=false;keep();if(screen==='bank')draw()}
+function answer(ok){const s=score(q.cat);save.score[q.cat]=[s[0]+(ok?1:0),s[1]+1];keep();clearInterval(timer);timer=roll=face=0;go('wheel')}
+const act={roll:rollDie,home:()=>go('wheel'),bank:()=>go('bank'),show(){shown=true;seen.add(q.id);keep();go('question')},got:()=>answer(true),miss:()=>answer(false),update,ask:()=>dlg.showModal(),cancel:()=>dlg.close(),reset(){dlg.close();seen.clear();save.score={};keep();msg='Progress cleared. Every question is back in play.';draw()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pick],[data-a]');if(t)t.dataset.pick?pick(t.dataset.pick):act[t.dataset.a]()});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-pick]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.pick)}});
+build();draw();
+</script></body></html>

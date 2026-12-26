@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                 BackHandler(enabled = state.screen != Screen.WHEEL, onBack = game::goHome)
 
                 when (state.screen) {
-                    Screen.WHEEL -> WheelScreen(state, game::pick, game::openBank)
+                    Screen.WHEEL -> WheelScreen(state, game::roll, game::pick, game::openBank)
                     Screen.QUESTION -> question?.let {
                         QuestionScreen(it, state.revealed, game::reveal, game::answer, game::goHome)
                     }

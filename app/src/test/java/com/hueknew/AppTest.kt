@@ -85,6 +85,22 @@ class AppTest {
         assertTrue(store.seen.isEmpty())
     }
 
+    @Test fun rollingGivesOneToSixAndClearsAfterTheQuestion() {
+        val game: GameViewModel by rule.activity.viewModels()
+        rule.onNodeWithText("Roll, move, then pick a color.").assertExists()
+        repeat(12) {
+            rule.onNodeWithText("Roll the die").performScrollTo().performClick()
+            rule.mainClock.advanceTimeBy(1_000) // let the die settle
+            assertTrue(game.state.roll in 1..6)
+            rule.onNodeWithText("You rolled a ${game.state.roll}. Now pick a color.").assertExists()
+        }
+        shot("wheel-rolled")
+        wedge("Green").performClick()
+        rule.onNodeWithText("Show answer").performClick()
+        rule.onNodeWithText("Got it").performClick()
+        rule.onNodeWithText("Roll, move, then pick a color.").assertExists()
+    }
+
     @Test fun weeklyCheckIsScheduledAtLaunch() {
         val work = WorkManager.getInstance(rule.activity).getWorkInfosForUniqueWork("refresh-questions").get()
         assertEquals(1, work.size)
@@ -106,7 +122,7 @@ class AppTest {
 
     @Test @Config(qualifiers = "w320dp-h568dp-xhdpi", fontScale = 1.5f) fun smallPhoneLargeText() {
         shot("wheel-small-large-text")
-        wedge("Brown").performClick()
+        wedge("Green").performClick()
         rule.onNodeWithText("Show answer").performClick()
         shot("answer-small-large-text")
     }

@@ -14,7 +14,7 @@ val Category.color: Color
     get() = when (this) {
         Category.BLUE -> Color(0xFF1F66D1)
         Category.YELLOW -> Color(0xFFFFD02E)
-        Category.BROWN -> Color(0xFF7A4A2B)
+        Category.GREEN -> Color(0xFF1E7F45)
         Category.PINK -> Color(0xFFF272AE)
         Category.PURPLE -> Color(0xFF6B3FA0)
         Category.ORANGE -> Color(0xFFF58220)

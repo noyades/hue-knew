@@ -17,6 +17,10 @@ data class UiState(
     val screen: Screen = Screen.WHEEL,
     val question: Question? = null,
     val revealed: Boolean = false,
+    /** The die: 1 to 6, or 0 when it has not been rolled this turn. */
+    val roll: Int = 0,
+    /** Counts rolls, so rolling the same number twice still shows. */
+    val rolls: Int = 0,
     val tallies: Map<Category, Tally> = emptyMap(),
     val sourceUrl: String = "",
     val lastUpdated: Long = 0,
@@ -47,6 +51,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
+    fun roll() {
+        state = state.copy(roll = (1..6).random(), rolls = state.rolls + 1)
+    }
+
     fun pick(category: Category) {
         val question = store.draw(category) ?: return
         state = state.copy(screen = Screen.QUESTION, question = question, revealed = false)
@@ -61,6 +69,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun answer(correct: Boolean) {
         state.question?.let { store.record(it.category, correct) }
+        state = state.copy(roll = 0) // the turn is over
         goHome()
     }
 

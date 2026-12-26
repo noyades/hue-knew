@@ -7,13 +7,16 @@ import kotlin.random.Random
 enum class Category(val key: String, val colorName: String, val topic: String) {
     BLUE("blue", "Blue", "Geography"),
     YELLOW("yellow", "Yellow", "History"),
-    BROWN("brown", "Brown", "Science & Nature"),
+    GREEN("green", "Green", "Science & Nature"),
     PINK("pink", "Pink", "Entertainment"),
     PURPLE("purple", "Purple", "Arts & Literature"),
     ORANGE("orange", "Orange", "Sports & Leisure");
 
     companion object {
-        fun fromKey(key: String) = entries.find { it.key == key.trim().lowercase() }
+        /** Green used to be brown, and older question files still say so. */
+        fun fromKey(key: String) = key.trim().lowercase().let { name ->
+            entries.find { it.key == if (name == "brown") "green" else name }
+        }
     }
 }
 

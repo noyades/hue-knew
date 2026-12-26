@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -43,7 +44,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,12 +54,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -68,6 +77,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -82,7 +92,27 @@ private fun Page(content: @Composable () -> Unit) {
 // ---------------------------------------------------------------- Wheel
 
 @Composable
-fun WheelScreen(state: UiState, onPick: (Category) -> Unit, onOpenBank: () -> Unit) = Page {
+fun WheelScreen(
+    state: UiState, onRoll: () -> Unit, onPick: (Category) -> Unit, onOpenBank: () -> Unit,
+) = Page {
+    // The die tumbles for a moment before it settles; 0 is a blank face.
+    var settled by rememberSaveable { mutableIntStateOf(state.rolls) }
+    var face by remember { mutableIntStateOf(state.roll) }
+    LaunchedEffect(state.rolls, state.roll) {
+        if (state.rolls != settled) {
+            repeat(7) {
+                face = (1..6).filter { it != face }.random()
+                delay(70)
+            }
+            settled = state.rolls
+        }
+        face = state.roll
+    }
+    val hint = when {
+        state.rolls != settled -> "Rolling…"
+        state.roll == 0 -> "Roll, move, then pick a color."
+        else -> "You rolled a ${state.roll}. Now pick a color."
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wheel = minOf(maxWidth - 24.dp, maxHeight - 32.dp, 560.dp)
         if (maxWidth > maxHeight) {
@@ -92,7 +122,8 @@ fun WheelScreen(state: UiState, onPick: (Category) -> Unit, onOpenBank: () -> Un
                     Modifier.weight(1f).padding(start = 24.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
-                    Title()
+                    Title(hint)
+                    Dice(face, onRoll)
                     ScoreRow(state)
                     OutlinedButton(onOpenBank) { Text("Question bank") }
                 }
@@ -104,8 +135,10 @@ fun WheelScreen(state: UiState, onPick: (Category) -> Unit, onOpenBank: () -> Un
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Title(Modifier.fillMaxWidth().padding(horizontal = 24.dp))
-                Wheel(state, onPick, wheel, Modifier.padding(vertical = 24.dp))
+                Title(hint, Modifier.fillMaxWidth().padding(horizontal = 24.dp))
+                Wheel(state, onPick, wheel, Modifier.padding(vertical = 16.dp))
+                Dice(face, onRoll)
+                Spacer(Modifier.height(24.dp))
                 ScoreRow(state, Modifier.widthIn(max = 480.dp).padding(horizontal = 16.dp))
                 Spacer(Modifier.height(16.dp))
                 OutlinedButton(onOpenBank) { Text("Question bank") }
@@ -115,7 +148,7 @@ fun WheelScreen(state: UiState, onPick: (Category) -> Unit, onOpenBank: () -> Un
 }
 
 @Composable
-private fun Title(modifier: Modifier = Modifier) = Column(modifier) {
+private fun Title(hint: String, modifier: Modifier = Modifier) = Column(modifier) {
     Text(
         "Hue Knew",
         Modifier.semantics { heading() },
@@ -124,10 +157,41 @@ private fun Title(modifier: Modifier = Modifier) = Column(modifier) {
         fontWeight = FontWeight.Black,
     )
     Text(
-        "Pick a color to get a question.",
+        hint,
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         style = MaterialTheme.typography.bodyLarge,
     )
+}
+
+/** Where the dots go for each face, on a 3 by 3 grid numbered left to right, top to bottom. */
+private val pips = listOf(
+    emptyList(), listOf(4), listOf(2, 6), listOf(2, 4, 6),
+    listOf(0, 2, 6, 8), listOf(0, 2, 4, 6, 8), listOf(0, 2, 3, 5, 6, 8),
+)
+
+@Composable
+private fun Dice(face: Int, onRoll: () -> Unit) = Row(
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(16.dp),
+) {
+    val ink = MaterialTheme.colorScheme.onBackground
+    val paper = MaterialTheme.colorScheme.surfaceContainerHigh
+    Canvas(Modifier.size(60.dp).clearAndSetSemantics { }) {
+        val edge = 2.dp.toPx()
+        val corner = CornerRadius(14.dp.toPx())
+        drawRoundRect(paper, cornerRadius = corner)
+        drawRoundRect(
+            ink, Offset(edge / 2, edge / 2), Size(size.width - edge, size.height - edge),
+            corner, Stroke(edge),
+        )
+        pips[face].forEach {
+            drawCircle(ink, 5.dp.toPx(), Offset(size.width * (1 + it % 3) / 4, size.height * (1 + it / 3) / 4))
+        }
+    }
+    Button(onRoll, Modifier.heightIn(min = 52.dp)) {
+        Text("Roll the die", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    }
 }
 
 private const val SWEEP = 60f

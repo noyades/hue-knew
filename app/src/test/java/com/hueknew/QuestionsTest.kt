@@ -21,8 +21,12 @@ class QuestionsTest {
         assertTrue(pack.badLines.isEmpty())
     }
 
+    @Test fun olderFilesThatSayBrownStillWork() {
+        assertEquals(Category.GREEN, Pack.parse("[brown]\nSymbol for gold? | Au").questions.single().category)
+    }
+
     @Test fun skipsBrokenLinesButKeepsGoodOnes() {
-        val pack = Pack.parse("Orphan? | x\n[green]\nLost? | y\n[blue]\nNo answer\nOK? | yes sir\nEmpty? |")
+        val pack = Pack.parse("Orphan? | x\n[teal]\nLost? | y\n[blue]\nNo answer\nOK? | yes sir\nEmpty? |")
         assertEquals(listOf("OK?"), pack.questions.map { it.text })
         assertEquals(5, pack.badLines.size)
     }

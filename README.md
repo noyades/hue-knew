@@ -1,13 +1,13 @@
 # Hue Knew
 
-An Android trivia game. Tap a color on the wheel, get a question, say your answer out loud,
+An Android trivia game to play alongside a board. Roll the die, tap a color on the wheel, get a question, say your answer out loud,
 then reveal the real one and mark whether you got it. No true/false, no multiple choice.
 
 | Color | Topic |
 | --- | --- |
 | Blue | Geography |
 | Yellow | History |
-| Brown | Science & Nature |
+| Green | Science & Nature |
 | Pink | Entertainment |
 | Purple | Arts & Literature |
 | Orange | Sports & Leisure |
@@ -49,3 +49,9 @@ If a download fails or contains no questions, the app keeps what it already has.
 
 The tests check the question files for duplicates, broken lines, yes/no and multiple-choice
 wording, and questions that contain their own answer. Run them after editing the built-in files.
+
+## Browser version
+
+Open `HueKnew-browser.html` to play the same game in a browser. It is a separate copy of the design
+in `browser/template.html`; run `python browser/build.py` to rebuild it with the latest questions
+(it reads `question-updates/`, a checkout of the hue-knew-questions repo).
